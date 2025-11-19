@@ -29,7 +29,7 @@ class BaseAgent:
         """
         self.client = AsyncOpenAI(api_key=self.api_key, base_url=self.base_url)
         model = OpenAIChatCompletionsModel(model=self.model, openai_client=self.client)
-        self.agent = Agent(name=self.name, model=model, instructions=self.instructions, handoffs=self.handoffs, handoff_description=self.handoff_description, output_type=self.output_type)
+        self.agent = Agent(name=self.name, model=model, instructions=self.instructions, tools=self.tools, handoffs=self.handoffs, handoff_description=self.handoff_description, output_type=self.output_type)
         set_tracing_export_api_key(self.api_key)
 
     async def run(self, message:str):

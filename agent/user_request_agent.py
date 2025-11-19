@@ -44,6 +44,3 @@ agent = UserRequestAgent(
     instructions=system_prompt,
     output_type=UserRequestSchema
 )
-
-result = asyncio.run(agent.run("10 تا سوال از کتاب دانش فنی"))
-
