@@ -1,0 +1,3 @@
+source:
+  extensions: ["pdf"]
+  directory: "sources"
