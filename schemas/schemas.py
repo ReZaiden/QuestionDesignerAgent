@@ -1,7 +1,6 @@
 from pydantic import BaseModel, Field
 from typing import List
 
-
 # User Request Schema
 class UserRequestSchema(BaseModel):
     number_of_questions: int = Field(description="Number of questions that user want to design")
@@ -9,3 +8,9 @@ class UserRequestSchema(BaseModel):
                               default=["Easy", "Medium", "Hard"])
     source: str = Field(description="Source(book's name) of questions that user want to design")
     additional_info: str = Field(description="Additional information of questions that user want to design")
+
+
+# Source Schema
+class SourceSchema(BaseModel):
+    name: str = Field(description="Name of source")
+    path: str = Field(description="Path of source")
