@@ -1,3 +1,6 @@
 source:
-  extensions: ["pdf"]
-  directory: "sources"
+  directory: sources
+  extensions:
+  - pdf
+  vector_store_id: vs_6920289196208191a0f740e63468ad4d
+  json_db: source.json
