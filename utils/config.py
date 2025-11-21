@@ -36,6 +36,17 @@ class Config:
     def get():
         return Config.load_yaml()
 
+    @staticmethod
+    def update_yaml(data):
+        config_path = ROOT_DIR / "config.yaml"
+        if not config_path.exists() or not config_path.is_file():
+            raise FileNotFoundError(f"config.yaml file not found in: {config_path}")
+
+        with open(config_path, "w", encoding='utf-8') as f:
+            yaml.dump(data, f)
+        return True
+
+
 # Validate required env variables
 if not Config.AI_API_KEY:
     logger.error("AI_API_KEY not set")
