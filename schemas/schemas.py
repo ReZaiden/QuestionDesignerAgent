@@ -14,3 +14,19 @@ class UserRequestSchema(BaseModel):
 class SourceSchema(BaseModel):
     name: str = Field(description="Name of source")
     path: str = Field(description="Path of source")
+
+# Question Choice Schema
+class QuestionChoiceSchema(BaseModel):
+    id: int = Field(description="ID of question choice")
+    value: str = Field(description="Value of question choice")
+
+# Question Schema
+class QuestionSchema(BaseModel):
+    id: int = Field(description="ID of question")
+    question: str = Field(description="Question text")
+    choices: List[QuestionChoiceSchema] = Field(description="List of choices of questions")
+    correct_answer: QuestionChoiceSchema = Field(description="Correct answer of question")
+    description: str = Field(description="Explanatory response letter of question")
+    page_number: int = Field(description="Page number of question in source")
+    source: str = Field(description="Source of question")
+    difficulty_level: str = Field(description="Difficulty level of question")
