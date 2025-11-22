@@ -8,6 +8,7 @@ class UserRequestSchema(BaseModel):
                               default=["Easy", "Medium", "Hard"])
     source: str = Field(description="Source(book's name) of questions that user want to design")
     additional_info: str = Field(description="Additional information of questions that user want to design")
+    language: str = Field(description="Language of questions that user want to design")
 
 
 # Source Schema
